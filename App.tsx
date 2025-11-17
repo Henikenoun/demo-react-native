@@ -1,118 +1,52 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, {useState} from 'react';
+// import {StyleSheet, Text, View} from 'react-native';
+// import Button from './src/components/Button';
+import Card from './src/components/Molecules/Card';
 
-import React from 'react';
-import type {PropsWithChildren} from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
-
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
-
-type SectionProps = PropsWithChildren<{
-  title: string;
-}>;
-
-function Section({children, title}: SectionProps): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-  return (
-    <View style={styles.sectionContainer}>
-      <Text
-        style={[
-          styles.sectionTitle,
-          {
-            color: isDarkMode ? Colors.white : Colors.black,
-          },
-        ]}>
-        {title}
-      </Text>
-      <Text
-        style={[
-          styles.sectionDescription,
-          {
-            color: isDarkMode ? Colors.light : Colors.dark,
-          },
-        ]}>
-        {children}
-      </Text>
-    </View>
-  );
-}
-
-function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
-  };
+const App = () => {
+  const [_, setCount] = useState(0);
+  const onClick = () => setCount(prevCount => prevCount + 1);
 
   return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
-      />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
-        <Header />
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
+    <>
+        {/* <View style={styles.countContainer}>
+          <Text>Count: {count}</Text>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+        <Button size="large" color="blue" title="Press Here" onClick={onClick}/>
+        <Button size="medium" color="green" title="Press Here" onClick={onClick}/>
+        <Button size="small" color="red" title="Press Here" onClick={onClick}/> */}
+        <Card
+          title="3amek"
+          urlImage="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQB8ivx4QwwAFC2DDeNITJMqx1ZLds_rZgOur8DWQtVPmj0BjAWq_IWWuSmzbI2xaN-Us24CvG2T9bbrAIBIDbdMShVNMG0EFH3fI7XdVs_6y625yciGWT6MMroJTaEZOqJhk5nWCGOCZ0&s=19"
+          description="suuuuu"
+          button={{ title: "Click Me", color: "blue", size: "medium", onClick: onClick }}
+        />
+        <Card
+          title="fechel"
+          urlImage="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTyONSJwqfuXtDHXMIgtZXP08vwtGefnnXMtKATggEnnvNdOc6WMbjI-0E6X0eLigWgQHsIbo_I_U-uSRrSsIyQS5mWwaPID_x52P8KqY3yKjVAnUbeAZE_lp__kPKLJRirha-IE29td6P2&s=19"
+          description="te3eb"
+          button={{ title: "Click Me", color: "green", size: "small", onClick: onClick }}
+        />
+        <Card
+          title="el patron"
+          urlImage="https://scontent.ftun14-1.fna.fbcdn.net/v/t39.30808-1/411479744_3508658192782822_7917764905000549599_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=111&ccb=1-7&_nc_sid=e99d92&_nc_ohc=4wPnZs_rkx0Q7kNvwFRDNRV&_nc_oc=AdmK3Kpzs_ZbvgyT7YNyCHmWbBcAYi6gnvaTF1vHVhmoCTxrYBFlTPHoe0c8_0RxjQE&_nc_zt=24&_nc_ht=scontent.ftun14-1.fna&_nc_gid=qguXkTwR7OHQ8vP1EvoPCA&oh=00_Afg0-mGFHi12KZfQer9YGoHH04umSE1hsOCjeTD1BBqWZg&oe=691FA9E0"
+          description="kesa7"
+          button={{ title: "Click Me", color: "green", size: "small", onClick: onClick }}
+        />
+  </>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-  },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
-  },
-});
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     justifyContent: 'center',
+//     paddingHorizontal: 10,
+//   },
+//   countContainer: {
+//     alignItems: 'center',
+//     padding: 10,
+//   },
+// });
 
 export default App;
